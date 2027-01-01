@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xtream Zone — IPTV em 4K com Teste Grátis em 10s</title>
+  <meta name="description" content="Xtream Zone: canais ao vivo, filmes, séries e esportes em HD/4K sem travamentos. Libere seu teste grátis em 10 segundos no WhatsApp." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #05070e;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .neon-glow {
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.35), 0 0 60px rgba(6, 182, 212, 0.15);
+    }
+    .neon-text {
+      background: linear-gradient(90deg, #34d399, #22d3ee, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(12px);
+    }
+    .bg-grid {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    .marquee-row-left {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 42s linear infinite;
+    }
+    .marquee-row-right {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 46s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-row-left,
+    .marquee-wrapper:hover .marquee-row-right,
+    .marquee-wrapper:active .marquee-row-left,
+    .marquee-wrapper:active .marquee-row-right {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-grid min-h-screen pb-20 md:pb-0">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#05070e]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-black text-xl tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-black">X</span>
+        <span id="brandLogoText">Xtream <span class="text-emerald-400">Zone</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300 font-medium">
+        <a href="#como-funciona" class="hover:text-emerald-400 transition">Como Funciona</a>
+        <a href="#planos" class="hover:text-emerald-400 transition">Planos</a>
+        <a href="#aparelhos" class="hover:text-emerald-400 transition">Aparelhos</a>
+        <a href="#avaliacoes" class="hover:text-emerald-400 transition">Avaliações</a>
+        <a href="#faq" class="hover:text-emerald-400 transition">Dúvidas</a>
+      </nav>
+      <button onclick="openTrialModal('Botão Topo')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-4 py-2 rounded-xl transition neon-glow">
+        Teste Grátis
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden pt-10 pb-14 md:pt-16 md:pb-20">
+    <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          LIBERAÇÃO IMEDIATA • <span class="brand-name-inline">XTREAM ZONE</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-black leading-tight tracking-tight mb-5">
+          Tudo em <span class="neon-text">HD e 4K</span> sem travamentos no seu celular ou Smart TV
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+          Mais de <strong class="text-white">85.000 conteúdos</strong> entre canais ao vivo, esportes, filmes lançamentos e séries completas. Teste grátis antes de assinar — sem cartão de crédito e sem fidelidade.
+        </p>
+
+        <!-- COUNTDOWN -->
+        <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl glass-card border-cyan-500/30 mb-7">
+          <span class="text-xs uppercase tracking-wider text-cyan-300 font-bold">Teste grátis expira em:</span>
+          <span id="countdownTimer" class="font-mono font-black text-lg text-white">09:59</span>
+        </div>
+
+        <div class="flex flex-wrap gap-3 text-xs text-slate-300">
+          <span class="flex items-center gap-1.5"><span class="text-emerald-400">✔</span> Ativação em 10s</span>
+          <span class="flex items-center gap-1.5"><span class="text-emerald-400">✔</span> Suporte via WhatsApp</span>
+          <span class="flex items-center gap-1.5"><span class="text-emerald-400">✔</span> Roda em qualquer internet</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 10s TRIAL WIDGET -->
+      <div class="glass-card rounded-3xl p-6 sm:p-7 border-emerald-500/30 neon-glow">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-extrabold">Liberar meu Teste Grátis em 10s</h2>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Grátis</span>
+        </div>
+        <p class="text-sm text-slate-300 mb-5">Escolha onde vai assistir e clique para receber seu acesso na hora pelo WhatsApp:</p>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Seu nome (opcional)</label>
+            <input id="heroName" type="text" placeholder="Ex.: Carlos Silva" class="w-full px-4 py-3.5 rounded-xl bg-slate-900/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 text-base" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Onde você quer testar?</label>
+            <select id="heroDevice" class="w-full px-4 py-3.5 rounded-xl bg-slate-900/90 border border-white/15 text-white focus:outline-none focus:border-emerald-400 text-base">
+              <option value="Smart TV (Samsung/LG)">Smart TV (Samsung / LG / Philips)</option>
+              <option value="TV Box / Fire Stick / Mi Box">TV Box / Fire Stick / Mi Box</option>
+              <option value="Celular Android / iPhone">Celular (Android / iPhone)</option>
+              <option value="Roku TV">Roku TV / Roku Express</option>
+              <option value="Computador / Notebook">Computador / Notebook</option>
+            </select>
+          </div>
+          <button onclick="sendHeroTrial()" class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-base tracking-wide transition shadow-lg">
+            QUERO MEU TESTE GRÁTIS AGORA
+          </button>
+          <p class="text-[11px] text-center text-slate-400">Sem compromisso • Atendimento direto no WhatsApp</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOUBLE-ROW INFINITE REVIEW MARQUEE -->
+  <section class="py-6 border-y border-white/10 bg-slate-950/60 marquee-wrapper overflow-hidden">
+    <div id="marqueeRow1" class="marquee-row-left gap-4 mb-4 px-2"></div>
+    <div id="marqueeRow2" class="marquee-row-right gap-4 px-2"></div>
+  </section>
+
+  <!-- 3 STEPS -->
+  <section id="como-funciona" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black mb-3">Como funciona em <span class="neon-text">3 passos simples</span></h2>
+      <p class="text-slate-400 max-w-xl mx-auto">Em menos de 2 minutos você já está assistindo na sua tela favorita.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass-card rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 font-black flex items-center justify-center mb-4">1</div>
+        <h3 class="font-bold text-lg mb-2">Peça seu teste</h3>
+        <p class="text-sm text-slate-300">Escolha seu aparelho e clique no botão do WhatsApp para falar direto com o atendimento.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 font-black flex items-center justify-center mb-4">2</div>
+        <h3 class="font-bold text-lg mb-2">Receba o login</h3>
+        <p class="text-sm text-slate-300">Você recebe o passo a passo mastigado com seu acesso de teste liberado na hora.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-violet-500/20 text-violet-300 font-black flex items-center justify-center mb-4">3</div>
+        <h3 class="font-bold text-lg mb-2">Aproveite sem travar</h3>
+        <p class="text-sm text-slate-300">Gostou da qualidade? É só escolher o plano que cabe no seu bolso via Pix, sem fidelidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section id="planos" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black mb-3">Planos <span class="neon-text">simples e transparentes</span></h2>
+      <p class="text-slate-400">Sem contrato, sem taxa escondida. Cancele quando quiser.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Mensal -->
+      <div class="glass-card rounded-3xl p-7 flex flex-col">
+        <h3 class="text-xl font-bold mb-1">Plano Mensal</h3>
+        <p class="text-sm text-slate-400 mb-5">Ideal para experimentar</p>
+        <div class="text-4xl font-black mb-6">R$ 30<span class="text-base font-medium text-slate-400">/mês</span></div>
+        <ul class="space-y-3 text-sm text-slate-300 mb-8 flex-1">
+          <li>✔ 1 tela simultânea</li>
+          <li>✔ Canais HD, Full HD e 4K</li>
+          <li>✔ Filmes e séries atualizados</li>
+          <li>✔ Suporte rápido no WhatsApp</li>
+        </ul>
+        <button onclick="sendWhatsApp('Plano Mensal (R$ 30)')" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition">
+          Assinar Mensal
+        </button>
+      </div>
+
+      <!-- Trimestral -->
+      <div class="glass-card rounded-3xl p-7 flex flex-col border-emerald-400/60 neon-glow relative">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-emerald-400 text-slate-950 text-xs font-black uppercase">Mais Escolhido</span>
+        <h3 class="text-xl font-bold mb-1">Plano Trimestral</h3>
+        <p class="text-sm text-emerald-300 mb-5">Economize no pacote de 3 meses</p>
+        <div class="text-4xl font-black mb-6">R$ 75<span class="text-base font-medium text-slate-400">/3 meses</span></div>
+        <ul class="space-y-3 text-sm text-slate-200 mb-8 flex-1">
+          <li>✔ 1 tela simultânea</li>
+          <li>✔ Prioridade nos servidores 4K</li>
+          <li>✔ Filmes, séries e esportes ao vivo</li>
+          <li>✔ Suporte VIP no WhatsApp</li>
+        </ul>
+        <button onclick="sendWhatsApp('Plano Trimestral (R$ 75)')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black transition">
+          Assinar Trimestral
+        </button>
+      </div>
+
+      <!-- Semestral -->
+      <div class="glass-card rounded-3xl p-7 flex flex-col">
+        <h3 class="text-xl font-bold mb-1">Plano Semestral</h3>
+        <p class="text-sm text-slate-400 mb-5">Melhor custo-benefício</p>
+        <div class="text-4xl font-black mb-6">R$ 140<span class="text-base font-medium text-slate-400">/6 meses</span></div>
+        <ul class="space-y-3 text-sm text-slate-300 mb-8 flex-1">
+          <li>✔ 1 tela simultânea</li>
+          <li>✔ Catálogo completo sem travar</li>
+          <li>✔ Atualizações automáticas</li>
+          <li>✔ Suporte prioritário</li>
+        </ul>
+        <button onclick="sendWhatsApp('Plano Semestral (R$ 140)')" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition">
+          Assinar Semestral
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVICE TABS -->
+  <section id="aparelhos" class="max-w-5xl mx-auto px-4 py-14">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-black mb-2">Funciona no seu <span class="neon-text">aparelho favorito</span></h2>
+      <p class="text-slate-400 text-sm">Toque abaixo para ver como é fácil instalar.</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-2 mb-6" id="deviceTabs"></div>
+    <div class="glass-card rounded-2xl p-6 sm:p-8 text-center" id="deviceContent"></div>
+  </section>
+
+  <!-- 100 DYNAMIC REVIEWS -->
+  <section id="avaliacoes" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-3xl font-black mb-2">Avaliações de clientes <span class="neon-text">(100+)</span></h2>
+        <p class="text-slate-400 text-sm">Filtre por aparelho para ver o que o pessoal diz.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="reviewFilters"></div>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="reviewsGrid"></div>
+    <div class="text-center mt-8">
+      <button id="loadMoreReviewsBtn" onclick="loadMoreReviews()" class="px-6 py-3 rounded-xl glass-card hover:bg-white/10 text-sm font-bold transition">
+        Carregar mais avaliações
+      </button>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 py-14">
+    <h2 class="text-3xl font-black text-center mb-8">Dúvidas <span class="neon-text">Frequentes</span></h2>
+    <div class="space-y-3" id="faqList"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-10 text-center text-sm text-slate-400 px-4">
+    <p class="font-bold text-white mb-1"><span class="brand-name-inline">Xtream Zone</span> © 2027</p>
+    <p>Qualidade HD/4K e suporte direto via WhatsApp.</p>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BAR (MOBILE) -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 p-3 bg-[#05070e]/95 border-t border-white/10 md:hidden">
+    <button onclick="openTrialModal('Barra Fixa Mobile')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-black text-sm shadow-lg">
+      PEDIR TESTE GRÁTIS NO WHATSAPP
+    </button>
+  </div>
+
+  <!-- QUICK TRIAL MODAL -->
+  <div id="trialModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl p-6 w-full max-w-md border-emerald-500/40 relative">
+      <button onclick="closeTrialModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">✕</button>
+      <h3 class="text-2xl font-black mb-1">Teste Grátis <span class="text-emerald-400">10s</span></h3>
+      <p class="text-sm text-slate-300 mb-5">Preencha rápido para já irmos direto para o seu aparelho no WhatsApp.</p>
+      <input id="modalName" type="text" placeholder="Seu nome (opcional)" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/15 text-white mb-3 focus:outline-none focus:border-emerald-400" />
+      <select id="modalDevice" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/15 text-white mb-5 focus:outline-none focus:border-emerald-400">
+        <option value="Smart TV (Samsung/LG)">Smart TV (Samsung / LG)</option>
+        <option value="TV Box / Fire Stick">TV Box / Fire Stick</option>
+        <option value="Celular Android / iPhone">Celular (Android / iPhone)</option>
+        <option value="Roku TV">Roku TV</option>
+        <option value="PC / Notebook">PC / Notebook</option>
+      </select>
+      <button onclick="sendModalTrial()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition">
+        LIBERAR NO WHATSAPP
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // CONFIGURAÇÃO PRINCIPAL
+    const BRAND_NAME = "Xtream Zone";
+    const WHATSAPP_NUMBER = "5511978122615";
+
+    document.querySelectorAll('.brand-name-inline').forEach(el => el.textContent = BRAND_NAME);
+
+    function openWhatsApp(message) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    function sendHeroTrial() {
+      const name = document.getElementById('heroName').value.trim();
+      const device = document.getElementById('heroDevice').value;
+      const msg = `Olá! Vim pelo site da ${BRAND_NAME} e quero liberar meu *Teste Grátis*.\n` +
+                  (name ? `Nome: ${name}\n` : '') +
+                  `Aparelho: ${device}`;
+      openWhatsApp(msg);
+    }
+
+    function sendWhatsApp(plan) {
+      const msg = `Olá! Vim pelo site da ${BRAND_NAME} e tenho interesse no *${plan}*. Pode me enviar os detalhes?`;
+      openWhatsApp(msg);
+    }
+
+    function openTrialModal() {
+      const m = document.getElementById('trialModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeTrialModal() {
+      const m = document.getElementById('trialModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function sendModalTrial() {
+      const name = document.getElementById('modalName').value.trim();
+      const device = document.getElementById('modalDevice').value;
+      const msg = `Olá! Vim pelo site da ${BRAND_NAME} e quero meu *Teste Grátis*.\n` +
+                  (name ? `Nome: ${name}\n` : '') +
+                  `Aparelho: ${device}`;
+      openWhatsApp(msg);
+      closeTrialModal();
+    }
+
+    // COUNTDOWN 10 MIN
+    let timeLeft = 600;
+    const timerEl = document.getElementById('countdownTimer');
+    setInterval(() => {
+      if (timeLeft <= 0) timeLeft = 600;
+      timeLeft--;
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const s = String(timeLeft % 60).padStart(2, '0');
+      timerEl.textContent = `${m}:${s}`;
+    }, 1000);
+
+    // DEVICE TABS
+    const devices = [
+      { id: 'Smart TV', title: 'Smart TV (Samsung, LG, Philips)', desc: 'Baixe o app indicado pelo suporte na loja da sua TV, envie a foto da tela ou código e pronto: sinal liberado em segundos.' },
+      { id: 'TV Box', title: 'TV Box / Fire Stick / Mi Box', desc: 'Compatível com os principais players Android. Enviamos o link direto e configuramos junto com você pelo WhatsApp.' },
+      { id: 'Celular', title: 'Celular (Android & iPhone)', desc: 'Leve seus canais, filmes e séries no bolso. Roda liso tanto no Wi-Fi quanto no 4G/5G.' },
+      { id: 'Roku TV', title: 'Roku TV / Roku Express', desc: 'Configuração simples com código rápido direto na sua tela Roku, sem precisar de cabo extra.' },
+      { id: 'PC', title: 'Computador / Notebook', desc: 'Assista direto pelo navegador ou player leve sem pesar na memória do seu PC.' }
+    ];
+    const tabsEl = document.getElementById('deviceTabs');
+    const contentEl = document.getElementById('deviceContent');
+    function selectDevice(idx) {
+      tabsEl.innerHTML = devices.map((d, i) =>
+        `<button onclick="selectDevice(${i})" class="px-4 py-2 rounded-xl text-sm font-bold transition ${i===idx ? 'bg-emerald-500 text-slate-950' : 'glass-card text-slate-300 hover:bg-white/10'}">${d.id}</button>`
+      ).join('');
+      const cur = devices[idx];
+      contentEl.innerHTML = `<h3 class="text-2xl font-black mb-2">${cur.title}</h3><p class="text-slate-300 max-w-2xl mx-auto mb-5">${cur.desc}</p><button onclick="openTrialModal()" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">Testar no meu ${cur.id}</button>`;
+    }
+    selectDevice(0);
+
+    // 100 REVIEWS GENERATOR
+    const firstNames = ['Rafael','Camila','Bruno','Juliana','Diego','Fernanda','Lucas','Amanda','Thiago','Patrícia','Marcelo','Beatriz','Gustavo','Larissa','André','Mariana','Felipe','Renata','Eduardo','Natália'];
+    const devicePool = ['Smart TV', 'TV Box', 'Celular', 'Roku TV', 'PC'];
+    const comments = [
+      'Imagem muito limpa e não travou nem na final do campeonato.',
+      'Atendimento rápido demais no WhatsApp, em 2 minutos já estava rodando.',
+      'Testei grátis primeiro e fechei o trimestral no mesmo dia.',
+      'Qualidade 4K real nos filmes e séries atualizados toda semana.',
+      'Configuraram certinho na minha TV LG sem dor de cabeça.',
+      'Melhor custo-benefício que já usei até hoje, estável demais.',
+      'Roda liso até no 4G quando estou fora de casa.'
+    ];
+    const allReviews = Array.from({ length: 100 }, (_, i) => ({
+      name: `${firstNames[i % firstNames.length]} ${String.fromCharCode(65 + (i % 26))}.`,
+      device: devicePool[i % devicePool.length],
+      text: comments[i % comments.length],
+      stars: i % 9 === 0 ? 4 : 5
+    }));
+
+    function buildMarqueeCard(r) {
+      return `<div class="w-72 shrink-0 glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="font-bold text-sm text-white">${r.name}</span>
+          <span class="text-xs text-emerald-400">${'★'.repeat(r.stars)}</span>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed mb-2">"${r.text}"</p>
+        <span class="text-[10px] uppercase tracking-wider text-cyan-300 font-semibold">${r.device}</span>
+      </div>`;
+    }
+    const row1 = allReviews.slice(0, 12).map(buildMarqueeCard).join('');
+    const row2 = allReviews.slice(12, 24).map(buildMarqueeCard).join('');
+    document.getElementById('marqueeRow1').innerHTML = row1 + row1;
+    document.getElementById('marqueeRow2').innerHTML = row2 + row2;
+
+    let currentFilter = 'Todos';
+    let visibleCount = 6;
+    const filters = ['Todos', ...devicePool];
+    function renderFilters() {
+      document.getElementById('reviewFilters').innerHTML = filters.map(f =>
+        `<button onclick="setFilter('${f}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${f===currentFilter ? 'bg-cyan-400 text-slate-950' : 'glass-card text-slate-300 hover:bg-white/10'}">${f}</button>`
+      ).join('');
+    }
+    function renderReviews() {
+      const filtered = currentFilter === 'Todos' ? allReviews : allReviews.filter(r => r.device === currentFilter);
+      document.getElementById('reviewsGrid').innerHTML = filtered.slice(0, visibleCount).map(r => `
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-sm">${r.name}</span>
+            <span class="text-emerald-400 text-xs">${'★'.repeat(r.stars)}</span>
+          </div>
+          <p class="text-sm text-slate-300 mb-3">"${r.text}"</p>
+          <span class="text-[11px] font-semibold text-cyan-300">${r.device}</span>
+        </div>
+      `).join('');
+      document.getElementById('loadMoreReviewsBtn').style.display = visibleCount >= filtered.length ? 'none' : 'inline-block';
+    }
+    function setFilter(f) { currentFilter = f; visibleCount = 6; renderFilters(); renderReviews(); }
+    function loadMoreReviews() { visibleCount += 9; renderReviews(); }
+    renderFilters();
+    renderReviews();
+
+    // FAQ
+    const faqs = [
+      { q: 'O teste grátis é realmente sem compromisso?', a: 'Sim! Você não precisa cadastrar cartão nem pagar nada antes. Testa no seu aparelho e só assina se gostar.' },
+      { q: 'Preciso ter internet muito rápida?', a: 'Uma conexão estável a partir de 15 Mbps já roda perfeitamente em HD e Full HD.' },
+      { q: 'Funciona em mais de um aparelho?', a: 'O plano padrão é para 1 tela simultânea, mas você pode instalar em mais de um aparelho e assistir onde quiser (um por vez).' },
+      { q: 'Como é feito o pagamento?', a: 'Após o teste, se quiser continuar, o pagamento é feito de forma rápida via Pix direto com o suporte no WhatsApp.' }
+    ];
+    document.getElementById('faqList').innerHTML = faqs.map((item, i) => `
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <button onclick="document.getElementById('faq-${i}').classList.toggle('hidden')" class="w-full px-5 py-4 text-left font-bold flex justify-between items-center">
+          <span>${item.q}</span>
+          <span class="text-emerald-400">+</span>
+        </button>
+        <div id="faq-${i}" class="hidden px-5 pb-4 text-sm text-slate-300">${item.a}</div>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>
